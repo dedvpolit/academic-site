@@ -11,9 +11,9 @@ window.AIAgent = (function () {
 
   // ----- НАСТРОЙКИ API (меняйте под своего провайдера) -----
   const API = {
-    url: 'https://api.anthropic.com/v1/messages',
-    model: 'claude-sonnet-5-5'     // название модели из вашего кабинета
-  };
+     url: 'https://api.openai.com/v1/chat/completions',
+     model: 'gpt-4o-mini'
+   };
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const f1 = x => I18n.num(x);
@@ -29,23 +29,24 @@ window.AIAgent = (function () {
      Единственное место, где сайт обращается к внешней LLM.
      Для OpenAI/другого провайдера поменяйте url, заголовки и разбор ответа. */
   async function callLLM(system, userText) {
-    const res = await fetch(API.url, {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        'x-api-key': apiKey,
-        'anthropic-version': '2023-06-01',
-        'anthropic-dangerous-direct-browser-access': 'true'   // разрешает вызов прямо из браузера (только для учебного проекта!)
-      },
-      body: JSON.stringify({
-        model: API.model, max_tokens: 900, system,
-        messages: [{ role: 'user', content: userText }]
-      })
-    });
-    if (!res.ok) throw new Error(T('ag.apiErr', { c: res.status }));
-    const data = await res.json();
-    return data.content.map(b => b.text || '').join('\n').trim();   // ответ модели
-  }
+     const res = await fetch(API.url, {
+       method: 'POST',
+       headers: {
+         'content-type': 'application/json',
+         'Authorization': 'Bearer ' + apiKey
+       },
+       body: JSON.stringify({
+         model: API.model, max_tokens: 900,
+         messages: [
+           { role: 'system', content: system },
+           { role: 'user', content: userText }
+         ]
+       })
+     });
+     if (!res.ok) throw new Error(T('ag.apiErr', { c: res.status }));
+     const data = await res.json();
+     return (data.choices[0].message.content || '').trim();   // ответ модели
+   }
   // ===================================================================
 
   // Короткое текстовое описание данных — его получает LLM (вместо всей таблицы)

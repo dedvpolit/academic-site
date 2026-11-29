@@ -431,7 +431,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const st = Data.students.find(x => x.id === state.student); if (!st) return;
     const btn = $('stuDo'); btn.disabled = true; btn.textContent = T('stu.doing');
     const res = await AIAgent.analyzeStudent(st);
-    $('stuOut').innerHTML = '<p class="note">' + esc(T('ag.source', { s: T(res.source === 'llm' ? 'ag.src.llm' : 'ag.src.local') })) + '</p>' + res.html;
+    $('stuOut').innerHTML = res.html;
     btn.disabled = false; btn.textContent = T('stu.do');
   });
 
@@ -452,7 +452,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('agentRun').addEventListener('click', async () => {
     const btn = $('agentRun'); btn.disabled = true; btn.textContent = T('ag.running');
     const res = await AIAgent.analyze(Store.list(), filt());
-    $('agentOut').innerHTML = '<p class="note">' + esc(T('ag.source', { s: T(res.source === 'llm' ? 'ag.src.llm' : 'ag.src.local') })) + '</p>' + res.html;
+    $('agentOut').innerHTML = res.html;
     btn.disabled = false; btn.textContent = T('ag.run');
   });
 

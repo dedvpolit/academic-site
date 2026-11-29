@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Контакты — Успеваемость.ai</title>
+  <meta name="description" content="Форма обратной связи и связь с автором">
+  <!-- Шрифты Google Fonts: Literata (заголовки) и Onest (текст). Оба содержат кириллицу и казахские буквы ә ғ қ ң ө ұ ү һ і -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Перейти к содержимому</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="logo" href="index.html"><bdi data-i18n="logo">Успеваемость</bdi><span>.ai</span></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="nav" data-i18n="nav.menu">Меню</button>
+      <nav id="nav" class="nav" data-i18n-attr="aria-label:nav.label" aria-label="Основное меню">
+        <a href="index.html" data-i18n="nav.home">Главная</a>
+        <a href="analytics.html" data-i18n="nav.analytics">Аналитика</a>
+        <a href="gallery.html" data-i18n="nav.gallery">Сценарии</a>
+        <a href="about.html" data-i18n="nav.about">Методика</a>
+        <a href="contact.html" data-i18n="nav.contact">Контакты</a>
+      </nav>
+      <!-- Сюда скриптами добавляются: переключатель языка (i18n.js), значок «Демо-данные» и кнопка музыки (main.js) -->
+    </div>
+  </header>
+  <main id="main">
+
+    <section class="section">
+      <div class="wrap grid g2">
+        <div class="card">
+          <h1 data-i18n="con.h1">Обратная связь</h1>
+          <form id="contactForm" novalidate>
+            <div class="field"><label for="name" data-i18n="con.name">Имя</label><input type="text" id="name" name="name" autocomplete="name"><p class="err" id="err-name" aria-live="polite"></p></div>
+            <div class="field"><label for="email" data-i18n="con.email">E-mail</label><input type="email" id="email" name="email" autocomplete="email"><p class="err" id="err-email" aria-live="polite"></p></div>
+            <div class="field"><label for="topic" data-i18n="con.topic">Тема</label>
+              <select id="topic" name="topic">
+                <option value="" data-i18n="con.topic.ph">Выберите тему</option>
+                <option value="data" data-i18n="con.topic.data">Вопрос по данным</option>
+                <option value="bug" data-i18n="con.topic.bug">Ошибка на сайте</option>
+                <option value="idea" data-i18n="con.topic.idea">Предложение</option>
+              </select><p class="err" id="err-topic" aria-live="polite"></p></div>
+            <div class="field"><label for="message" data-i18n="con.message">Сообщение</label><textarea id="message" name="message"></textarea><p class="err" id="err-message" aria-live="polite"></p></div>
+            <div class="field"><label class="check" for="agree"><input type="checkbox" id="agree"> <span data-i18n="con.agree">Согласен на обработку введённых данных</span></label><p class="err" id="err-agree" aria-live="polite"></p></div>
+            <button type="submit" class="btn" data-i18n="con.send">Отправить сообщение</button>
+            <p id="formStatus" role="status" style="margin-top:1rem"></p>
+          </form>
+        </div>
+        <div class="card side">
+          <h2 data-i18n="con.author.h">Связь с автором</h2>
+          <p data-i18n="con.author.mail"></p>
+          <p class="note" data-i18n="con.note"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" data-i18n="footer">Байжанова Дана, Арстамбек Даниял | Информационно-коммуникационные технологии (ИКТ) | Нархоз | Группа 202610:ICT1214-RUS-1 | © 2026</footer>
+  <!-- Порядок важен: i18n → strings → data → store → agent → chatbot → main -->
+  <script src="js/i18n.js"></script>
+  <script src="js/strings.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/agent.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

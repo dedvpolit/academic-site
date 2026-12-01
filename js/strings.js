@@ -100,7 +100,7 @@ ru: {
   'sc.8.t': 'Преподаватель проверяет работы', 'sc.8.d': 'Статистика: кто из студентов в зоне риска по предмету.',
 
   // Методика
-  'me.h1': 'Методика', 'me.lead': 'Как устроены расчёты и откуда берутся числа на экране. Здесь же собраны сведения для защиты проекта.',
+  'me.h1': 'Методика', 'me.lead': 'Как устроены расчёты и откуда берутся числа на экране.',
   'me.risk.h': 'Как считается риск',
   'me.risk.p': 'Средний балл студента — среднее арифметическое его оценок в выбранной выборке (предмет и семестр). Если он ниже порога, студент в зоне риска. По умолчанию порог {risk}; его меняет ползунок в меню «Данные и настройки».',
   'me.status.p': 'Статусы: зона риска — ниже порога; удовлетворительно — от порога до {good}; хорошо — от {good} до {top}; отлично — от {top}.',
@@ -213,7 +213,7 @@ en: {
   'sc.7.t': 'Top students and record books', 'sc.7.d': 'Students with the “excellent” status for the session summary.',
   'sc.8.t': 'Teacher checks papers', 'sc.8.d': 'Statistics: which students are at risk in this subject.',
 
-  'me.h1': 'Methodology', 'me.lead': 'How the calculations work and where the numbers on screen come from. Notes for the project defence are collected here too.',
+  'me.h1': 'Methodology', 'me.lead': 'How the calculations work and where the numbers on screen come from.',
   'me.risk.h': 'How risk is calculated',
   'me.risk.p': 'A student’s average is the arithmetic mean of their grades in the selected scope (subject and semester). If it is below the threshold, the student is at risk. The default threshold is {risk}; the slider in the “Data & settings” menu changes it.',
   'me.status.p': 'Statuses: at risk — below the threshold; satisfactory — from the threshold up to {good}; good — from {good} up to {top}; excellent — {top} and above.',
@@ -325,7 +325,7 @@ kk: {
   'sc.7.t': 'Үздіктер және ведомостар', 'sc.7.d': 'Сессия қорытындысы үшін «үздік» мәртебелі студенттер.',
   'sc.8.t': 'Оқытушы жұмыстарды тексереді', 'sc.8.d': 'Статистика: қай студенттер осы пән бойынша қауіп аймағында.',
 
-  'me.h1': 'Әдістеме', 'me.lead': 'Есептеулер қалай жұмыс істейді және экрандағы сандар қайдан алынады. Жобаны қорғауға арналған мәліметтер де осында.',
+  'me.h1': 'Әдістеме', 'me.lead': 'Есептеулер қалай жұмыс істейді және экрандағы сандар қайдан алынады.',
   'me.risk.h': 'Тәуекел қалай есептеледі',
   'me.risk.p': 'Студенттің орташа балы — таңдалған аймақтағы (пән және семестр) бағаларының арифметикалық орташасы. Ол шектен төмен болса, студент қауіп аймағында. Әдепкі шек — {risk}; оны «Деректер және баптаулар» мәзіріндегі жүгірткі өзгертеді.',
   'me.status.p': 'Мәртебелер: қауіп аймағы — шектен төмен; қанағаттанарлық — шектен {good} мәніне дейін; жақсы — {good} мәнінен {top} мәніне дейін; үздік — {top} және одан жоғары.',

@@ -3,11 +3,13 @@
    Работает в двух режимах через ОДНУ функцию-обёртку AIAgent.analyze():
      1) по умолчанию — ЛОКАЛЬНЫЙ анализ данных (правила на JavaScript);
      2) если в настройках вставлен API-ключ — запрос к LLM (callLLM).
-   Ключ хранится только в переменной apiKey (в памяти вкладки):
-   не пишется ни в localStorage, ни в sessionStorage, ни в файлы.
+   Ключ хранится в sessionStorage этой вкладки: он переживает переходы между страницами сайта
+   («Аналитика» ↔ «Сценарии»), но стирается при закрытии вкладки; в localStorage и файлы не пишется.
    ===================================================================== */
 window.AIAgent = (function () {
-  let apiKey = '';   // <<< ключ живёт только здесь, пропадает при закрытии/обновлении страницы
+  const KEY_STORE = 'acad.llmKey';
+  let apiKey = '';   // <<< текущий ключ; копия лежит в sessionStorage, чтобы не пропадать при смене страницы
+  try { apiKey = sessionStorage.getItem(KEY_STORE) || ''; } catch (e) { /* хранилище недоступно — ключ только в памяти */ }
 
   // ----- НАСТРОЙКИ API (меняйте под своего провайдера) -----
   const API = {
@@ -22,7 +24,11 @@ window.AIAgent = (function () {
   // Общие правила для любого запроса к LLM (агент и чат-бот). Язык ответа = язык сайта.
   const rules = () => T('ag.rules');
 
-  function setKey(k) { apiKey = (k || '').trim(); }
+  function setKey(k) {
+    apiKey = (k || '').trim();
+    try { apiKey ? sessionStorage.setItem(KEY_STORE, apiKey) : sessionStorage.removeItem(KEY_STORE); } catch (e) { /* ignore */ }
+  }
+  function getKey() { return apiKey; }
   function hasKey() { return !!apiKey; }
 
   /* ===================== ★ ТУТ ПОДКЛЮЧАЕТСЯ API ★ =====================
@@ -138,5 +144,5 @@ window.AIAgent = (function () {
     }
   }
 
-  return { setKey, hasKey, analyze, analyzeStudent, callLLM, describe, get RULES() { return rules(); } };
+  return { setKey, getKey, hasKey, analyze, analyzeStudent, callLLM, describe, get RULES() { return rules(); } };
 })();

@@ -98,9 +98,11 @@ ru: {
   'sc.6.t': 'Динамика группы', 'sc.6.d': 'Группа с самым низким средним баллом: как менялись оценки.',
   'sc.7.t': 'Отличники и ведомости', 'sc.7.d': 'Студенты со статусом «отлично» для итогов сессии.',
   'sc.8.t': 'Преподаватель проверяет работы', 'sc.8.d': 'Статистика: кто из студентов в зоне риска по предмету.',
+  'sc.ask': 'Спросить ИИ', 'sc.q.h': 'Вопрос для ИИ:',
+  'sc.1.q': 'Сколько студентов в зоне риска?', 'sc.2.q': 'Какая динамика по семестрам?', 'sc.3.q': 'Кого из зоны риска пригласить на беседу в первую очередь?', 'sc.4.q': 'Какой средний балл по математике?', 'sc.5.q': 'Какой предмет самый сложный?', 'sc.6.q': 'Какой средний балл у группы МН-21?', 'sc.7.q': 'Кто лучший студент?', 'sc.8.q': 'Сколько студентов в зоне риска по статистике?',
 
   // Методика
-  'me.h1': 'Методика', 'me.lead': 'Как устроены расчёты и откуда берутся числа на экране.',
+  'me.h1': 'Методика', 'me.lead': 'Как устроены расчёты и откуда берутся числа на экране. Здесь же собраны сведения для защиты проекта.',
   'me.risk.h': 'Как считается риск',
   'me.risk.p': 'Средний балл студента — среднее арифметическое его оценок в выбранной выборке (предмет и семестр). Если он ниже порога, студент в зоне риска. По умолчанию порог {risk}; его меняет ползунок в меню «Данные и настройки».',
   'me.status.p': 'Статусы: зона риска — ниже порога; удовлетворительно — от порога до {good}; хорошо — от {good} до {top}; отлично — от {top}.',
@@ -212,8 +214,10 @@ en: {
   'sc.6.t': 'Group dynamics', 'sc.6.d': 'The group with the lowest average: how its scores changed.',
   'sc.7.t': 'Top students and record books', 'sc.7.d': 'Students with the “excellent” status for the session summary.',
   'sc.8.t': 'Teacher checks papers', 'sc.8.d': 'Statistics: which students are at risk in this subject.',
+  'sc.ask': 'Ask the AI', 'sc.q.h': 'Question for the AI:',
+  'sc.1.q': 'How many students are at risk?', 'sc.2.q': 'What is the trend by semester?', 'sc.3.q': 'Which at-risk students should the curator talk to first?', 'sc.4.q': 'What is the average score in Mathematics?', 'sc.5.q': 'Which subject is the hardest?', 'sc.6.q': 'What is the average score of group MN-21?', 'sc.7.q': 'Who is the top student?', 'sc.8.q': 'How many students are at risk in Statistics?',
 
-  'me.h1': 'Methodology', 'me.lead': 'How the calculations work and where the numbers on screen come from.',
+  'me.h1': 'Methodology', 'me.lead': 'How the calculations work and where the numbers on screen come from. Notes for the project defence are collected here too.',
   'me.risk.h': 'How risk is calculated',
   'me.risk.p': 'A student’s average is the arithmetic mean of their grades in the selected scope (subject and semester). If it is below the threshold, the student is at risk. The default threshold is {risk}; the slider in the “Data & settings” menu changes it.',
   'me.status.p': 'Statuses: at risk — below the threshold; satisfactory — from the threshold up to {good}; good — from {good} up to {top}; excellent — {top} and above.',
@@ -324,8 +328,10 @@ kk: {
   'sc.6.t': 'Топ динамикасы', 'sc.6.d': 'Орташа балы ең төмен топ: бағалар қалай өзгерді.',
   'sc.7.t': 'Үздіктер және ведомостар', 'sc.7.d': 'Сессия қорытындысы үшін «үздік» мәртебелі студенттер.',
   'sc.8.t': 'Оқытушы жұмыстарды тексереді', 'sc.8.d': 'Статистика: қай студенттер осы пән бойынша қауіп аймағында.',
+  'sc.ask': 'ЖИ-ден сұрау', 'sc.q.h': 'ЖИ-ге сұрақ:',
+  'sc.1.q': 'Қауіп аймағында қанша студент бар?', 'sc.2.q': 'Семестрлер бойынша динамика қандай?', 'sc.3.q': 'Куратор алдымен қауіп аймағындағы қай студентпен сөйлесуі керек?', 'sc.4.q': 'Математика бойынша орташа балл қандай?', 'sc.5.q': 'Қай пән ең қиын?', 'sc.6.q': 'МН-21 тобының орташа балы қандай?', 'sc.7.q': 'Ең үздік студент кім?', 'sc.8.q': 'Статистика пәнінен қанша студент қауіп аймағында?',
 
-  'me.h1': 'Әдістеме', 'me.lead': 'Есептеулер қалай жұмыс істейді және экрандағы сандар қайдан алынады.',
+  'me.h1': 'Әдістеме', 'me.lead': 'Есептеулер қалай жұмыс істейді және экрандағы сандар қайдан алынады. Жобаны қорғауға арналған мәліметтер де осында.',
   'me.risk.h': 'Тәуекел қалай есептеледі',
   'me.risk.p': 'Студенттің орташа балы — таңдалған аймақтағы (пән және семестр) бағаларының арифметикалық орташасы. Ол шектен төмен болса, студент қауіп аймағында. Әдепкі шек — {risk}; оны «Деректер және баптаулар» мәзіріндегі жүгірткі өзгертеді.',
   'me.status.p': 'Мәртебелер: қауіп аймағы — шектен төмен; қанағаттанарлық — шектен {good} мәніне дейін; жақсы — {good} мәнінен {top} мәніне дейін; үздік — {top} және одан жоғары.',

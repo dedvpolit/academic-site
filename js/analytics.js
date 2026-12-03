@@ -448,7 +448,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const a = $('tabAnalyse').getAttribute('aria-selected') === 'true';
     selectTab(a ? 'ask' : 'analyse'); $(a ? 'tabAsk' : 'tabAnalyse').focus();
   });
-  $('apiKey').addEventListener('input', e => { AIAgent.setKey(e.target.value); paintMode(); bot.refresh(); });   // ключ только в памяти
+  $('apiKey').addEventListener('input', e => { AIAgent.setKey(e.target.value); paintMode(); bot.refresh(); });   // ключ хранится в sessionStorage вкладки
   $('agentRun').addEventListener('click', async () => {
     const btn = $('agentRun'); btn.disabled = true; btn.textContent = T('ag.running');
     const res = await AIAgent.analyze(Store.list(), filt());
@@ -488,6 +488,7 @@ document.addEventListener('DOMContentLoaded', () => {
   Object.assign(state, preset);
   if (Chart_ok()) { Chart.defaults.font.family = "Onest, system-ui, sans-serif"; Chart.defaults.color = css('--ink-2'); if (reduced) Chart.defaults.animation = false; }
   function Chart_ok() { return typeof Chart !== 'undefined'; }
+  if (AIAgent.hasKey()) $('apiKey').value = AIAgent.getKey();   // ключ, введённый на другой странице этой вкладки
   fillSelects(); paintMode(); render();
 
   /* «Сбросить» в пустой таблице */
@@ -507,13 +508,15 @@ document.addEventListener('DOMContentLoaded', () => {
     new IntersectionObserver(es => { fab.hidden = es[0].isIntersecting; }, { threshold: 0.25 }).observe(document.querySelector('.assistant'));
 
   /* Вопрос ИИ из «Сценариев»: ?ask=N открывает вкладку «Вопросы» и сразу задаёт вопрос сценария N.
-     Ключ LLM живёт только в памяти страницы, поэтому при загрузке отвечают правила JS;
-     когда пользователь вставит ключ (поле теряет фокус), тот же вопрос задаётся ещё раз — уже LLM. */
+     Ключ сохраняется в sessionStorage, поэтому после перехода из «Сценариев» отвечает LLM сразу.
+     Если ключа ещё нет, отвечают правила JS, а когда пользователь вставит ключ (поле теряет фокус),
+     тот же вопрос задаётся ещё раз — уже LLM. */
   const askN = q.get('ask');
   if (/^[1-8]$/.test(askN)) {
-    let scenarioQ = T('sc.' + askN + '.q');
+    const sq = T('sc.' + askN + '.q');
+    let scenarioQ = AIAgent.hasKey() ? '' : sq;   // повторный вопрос нужен, только если ключа при входе не было
     selectTab('ask');
-    bot.ask(scenarioQ);
+    bot.ask(sq);
     scrollToAssistant();
     $('apiKey').addEventListener('change', () => {
       if (scenarioQ && AIAgent.hasKey()) { bot.ask(scenarioQ); scenarioQ = ''; }

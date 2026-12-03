@@ -489,4 +489,18 @@ document.addEventListener('DOMContentLoaded', () => {
   if (Chart_ok()) { Chart.defaults.font.family = "Onest, system-ui, sans-serif"; Chart.defaults.color = css('--ink-2'); if (reduced) Chart.defaults.animation = false; }
   function Chart_ok() { return typeof Chart !== 'undefined'; }
   fillSelects(); paintMode(); render();
+
+  /* Вопрос ИИ из «Сценариев»: ?ask=N открывает вкладку «Вопросы» и сразу задаёт вопрос сценария N.
+     Ключ LLM живёт только в памяти страницы, поэтому при загрузке отвечают правила JS;
+     когда пользователь вставит ключ (поле теряет фокус), тот же вопрос задаётся ещё раз — уже LLM. */
+  const askN = q.get('ask');
+  if (/^[1-8]$/.test(askN)) {
+    let scenarioQ = T('sc.' + askN + '.q');
+    selectTab('ask');
+    bot.ask(scenarioQ);
+    document.querySelector('.assistant').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    $('apiKey').addEventListener('change', () => {
+      if (scenarioQ && AIAgent.hasKey()) { bot.ask(scenarioQ); scenarioQ = ''; }
+    });
+  }
 });

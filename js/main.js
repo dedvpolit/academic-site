@@ -40,6 +40,22 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- 3. ГЛАВНАЯ: живой заголовок и три показателя (всё из Data) ---------- */
   const all = { subject: 'all', sem: 'all' };
   const sum = Data.summary(Data.students, all);
+  // Мини-график «средний балл по семестрам» с пунктиром порога риска (чистый SVG)
+  function sparkSvg(sems) {
+    const W = 380, H = 190, L = 20, R = 20, TOP = 26, B = 36;
+    const lo = Math.floor(Math.min(Data.RISK, ...sems.map(s => s.avg)) - 4), hi = Math.ceil(Math.max(Data.RISK, ...sems.map(s => s.avg)) + 4);
+    const x = i => L + (sems.length > 1 ? i * (W - L - R) / (sems.length - 1) : (W - L - R) / 2);
+    const y = v => TOP + (hi - v) * (H - TOP - B) / (hi - lo);
+    const ty = y(Data.RISK).toFixed(1);
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + T('home.spark.cap') + '">' +
+      '<line class="sp-thr" x1="' + L + '" x2="' + (W - R) + '" y1="' + ty + '" y2="' + ty + '"/>' +
+      '<text class="sp-thr-t" x="' + (W - R) + '" y="' + (+ty - 6) + '" text-anchor="end">' + T('home.spark.thr', { v: Data.RISK }) + '</text>' +
+      '<polyline class="sp-line" points="' + sems.map((s, i) => x(i).toFixed(1) + ',' + y(s.avg).toFixed(1)).join(' ') + '"/>' +
+      sems.map((s, i) => '<circle class="sp-dot" cx="' + x(i).toFixed(1) + '" cy="' + y(s.avg).toFixed(1) + '" r="4"/>' +
+        '<text class="sp-val" x="' + x(i).toFixed(1) + '" y="' + (y(s.avg) - 10).toFixed(1) + '" text-anchor="middle">' + f1(s.avg) + '</text>' +
+        '<text class="sp-ax" x="' + x(i).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle">' + T('home.spark.s', { n: s.sem }) + '</text>').join('') +
+      '</svg><figcaption>' + T('home.spark.cap') + '</figcaption>';
+  }
   function paintHome() {
     const h1 = document.getElementById('h1'); if (!h1) return;
     const ch = Data.subjectChanges(Data.students)[0];          // предмет с наименьшим изменением балла
@@ -52,6 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
       [sum.risk.length + ' / ' + sum.n, T('home.f.risk')],
       [(d >= 0 ? '+' : '') + f1(d), T('home.f.trend', { n: Data.semesters.length })]
     ];
+    const sp = document.getElementById('heroSpark'); if (sp) sp.innerHTML = sparkSvg(sum.sems);
     document.getElementById('figures').innerHTML = fig.map(x => '<div><dt>' + x[1] + '</dt><dd>' + x[0] + '</dd></div>').join('');
   }
   paintHome();

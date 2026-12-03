@@ -30,12 +30,15 @@
   <main id="main">
 
     <section class="hero" aria-labelledby="h1">
-      <div class="wrap">
+      <div class="wrap hero-grid">
+        <div class="hero-main">
         <p class="kicker" data-i18n="an.h1">Аналитика успеваемости</p>
         <!-- Заголовок считается из Data (js/main.js, paintHome): числа не вписаны вручную -->
         <h1 id="h1" aria-live="polite">&nbsp;</h1>
         <p class="lead" data-i18n="home.lead">Стол куратора: общая картина, проблемные места, карточка студента и рекомендация, что делать дальше.</p>
         <p><a class="btn" href="analytics.html" data-i18n="home.cta">Разобраться</a></p>
+        </div>
+        <figure class="hero-spark" id="heroSpark"></figure>
         <dl class="figures" id="figures"></dl>
       </div>
     </section>

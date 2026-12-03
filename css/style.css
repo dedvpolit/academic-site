@@ -243,3 +243,11 @@ table.data tbody tr[data-id]:hover td { background: #f1ecda; }
 @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .hero-spark { margin-top: 1.5rem; max-width: 460px; } }
 
 #chartGrid[hidden] { display: none; }
+
+/* Аналитика: слева аналитика и фильтры, справа таблица студентов */
+.an-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.2rem; align-items: start; margin-bottom: 1.5rem; }
+.an-left, .an-right { min-width: 0; }
+.an-left .filterbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.an-left .filterbar .menu { grid-column: 1 / -1; }
+.an-right .tablecard { margin: 0; }
+@media (max-width: 980px) { .an-split { grid-template-columns: 1fr; } }

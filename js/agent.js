@@ -53,7 +53,7 @@ window.AIAgent = (function () {
   function describe(list, f) {
     const s = Data.summary(list, f);
     return JSON.stringify({
-      студентов: s.n, средний_балл: +s.avg.toFixed(1), в_зоне_риска: s.risk.length,
+      студентов: s.n, порог_риска: Data.RISK, границы_статусов: { хорошо: Data.CUT.good, отлично: Data.CUT.top }, средний_балл: +s.avg.toFixed(1), в_зоне_риска: s.risk.length,
       доля_риска_процентов: +s.riskShare.toFixed(1),
       лучший_студент: s.top && [I18n.person(s.top.st.name), +s.top.avg.toFixed(1)],
       предметы: s.subjects.map(x => [I18n.subject(x.subject), +x.avg.toFixed(1)]),

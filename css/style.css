@@ -105,18 +105,17 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 .chip-f:hover { background: var(--accent); color: #fff; } .chip-f.clear { background: none; border-style: dashed; }
 
 .tablewrap { overflow-x: auto; margin-top: .6rem; }
-table { border-collapse: collapse; width: 100%; font-size: .92rem; }
-table.data th, table.data td { padding: .5rem .6rem; border-bottom: 1px solid var(--rule); text-align: left; white-space: nowrap; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+table.data th, table.data td { padding: .5rem .38rem; border-bottom: 1px solid var(--rule); text-align: left; white-space: nowrap; }
 table.data th.num, table.data td.num { text-align: right; }
 table.data thead th { border-bottom: 2px solid var(--ink); font-weight: 600; padding: 0; }
-table.data thead button { width: 100%; background: none; border: 0; font: 600 .85rem var(--font-body); color: var(--ink); padding: .55rem .6rem; cursor: pointer; text-align: inherit; }
+table.data thead button { width: 100%; background: none; border: 0; font: 600 .82rem/1.2 var(--font-body); color: var(--ink); padding: .55rem .38rem; cursor: pointer; text-align: inherit; white-space: normal; }
 table.data thead button:hover { background: var(--top-bg); }
 table.data tbody tr[data-id] { cursor: pointer; } table.data tbody tr[data-id]:hover { background: #f1ecda; }
 table.data tr.is-open { outline: 2px solid var(--accent); outline-offset: -2px; }
 .rowbtn { background: none; border: 0; font: inherit; color: var(--ink); cursor: pointer; padding: 0; text-align: left; }
 /* Зона риска — как строка, отмеченная жёлтым маркером */
-tr.is-risk .nm { background: linear-gradient(104deg, transparent .5%, var(--hl) 2%, var(--hl) 97%, transparent 99%); padding: .05rem .35rem; margin-left: -.35rem; border-radius: 2px; }
-tr.is-risk td { background: rgba(255, 228, 92, .18); }
+
 .badge { display: inline-block; padding: .1rem .6rem; border-radius: 99px; font-size: .78rem; font-weight: 600; border: 1px solid currentColor; }
 .b-risk { color: #8f1d14; background: var(--risk-bg); } .b-ok { color: #7a4b00; background: var(--ok-bg); }
 .b-good { color: #1f5f2c; background: var(--good-bg); } .b-top { color: var(--accent); background: var(--top-bg); }
@@ -207,3 +206,40 @@ table.plain thead th { border-bottom: 2px solid var(--ink); } table.narrow { max
 .sbody .scq { color: var(--ink); font-size: .9rem; border-left: 3px solid var(--rule); padding-left: .6rem; }
 .sact { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: auto; }
 .sbody .sact .btn { margin-top: 0; }
+
+/* Таблица: заголовки в две строки, закреплённый первый столбец, риск — полоска слева (а не маркер) */
+table.data thead th { vertical-align: bottom; }
+table.data thead th:first-child, table.data tbody td:first-child { position: sticky; left: 0; z-index: 1; }
+table.data thead th:first-child { background: var(--card); z-index: 2; }
+table.data tbody td:first-child { background: var(--card); }
+tr.is-risk td { background: #fbf2ec; }
+table.data tbody tr.is-risk td:first-child { background: #fbf2ec; box-shadow: inset 4px 0 0 var(--risk); }
+table.data tbody tr[data-id]:hover td { background: #f1ecda; }
+.linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* Плавающая кнопка «Спросить ИИ» */
+.fab { position: fixed; z-index: 40; right: max(1rem, env(safe-area-inset-right, 0px)); bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  display: inline-flex; align-items: center; gap: .4rem; padding: .7rem 1.2rem; border-radius: 99px; border: 0; cursor: pointer;
+  font: 600 .95rem var(--font-body); color: var(--accent-ink); background: var(--accent); box-shadow: 0 6px 18px rgba(29,36,51,.28); }
+.fab:hover { filter: brightness(1.15); }
+.fab[hidden] { display: none; }
+
+/* Сценарии: главная кнопка и текстовая ссылка */
+.sact { align-items: center; gap: .4rem 1rem; }
+.tlink { font-size: .85rem; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Главная: hero в две колонки с мини-графиком */
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 0 2.5rem; align-items: center; }
+.hero-grid .figures { grid-column: 1 / -1; }
+.hero-spark { margin: 0; background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: .9rem 1rem .7rem; }
+.hero-spark svg { display: block; width: 100%; height: auto; }
+.hero-spark figcaption { font-size: .82rem; color: var(--muted); margin-top: .2rem; }
+.sp-line { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.sp-dot { fill: var(--card); stroke: var(--accent); stroke-width: 2.5; }
+.sp-thr { stroke: var(--risk); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.sp-thr-t { fill: var(--risk); font: 600 11px var(--font-body); }
+.sp-val { fill: var(--ink); font: 600 12px var(--font-body); }
+.sp-ax { fill: var(--muted); font: 11px var(--font-body); }
+@media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .hero-spark { margin-top: 1.5rem; max-width: 460px; } }
+
+#chartGrid[hidden] { display: none; }

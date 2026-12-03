@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
           const v = c.val(r); return '<td class="num">' + (v < 0 ? '—' : Math.round(v)) + '</td>'; }).join('') +
         '<td class="num"><strong>' + (r.avg ? f1(r.avg) : '—') + '</strong></td><td>' + (r.avg ? Data.letter(r.avg) : '—') +
         '</td><td>' + (r.avg ? '<span class="badge ' + CLS[key] + '">' + esc(Data.status(r.avg)) + '</span>' : '—') + '</td></tr>';
-    }).join('') : '<tr><td colspan="' + cols.length + '">' + esc(T('an.empty')) + '</td></tr>';
+    }).join('') : '<tr><td colspan="' + cols.length + '">' + esc(T('an.empty')) + ' <button type="button" class="linkbtn" data-reset="1">' + esc(T('an.reset')) + '</button></td></tr>';
 
     // Пагинация
     let btns = '';
@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const toggle = (k, v) => Store.set({ [k]: state[k] === v ? 'all' : v });
 
   function renderCharts() {
-    if (typeof Chart === 'undefined') { $('chartsMsg').hidden = false; return; }
+    if (typeof Chart === 'undefined') { $('chartsMsg').hidden = false; const g = $('chartGrid'); if (g) g.hidden = true; return; }
     const f = filt();
     const list = Store.list();
     // Каждый «кликабельный» график показывает ВСЕ значения своего измерения (иначе после клика нечего выбрать):
@@ -490,6 +490,22 @@ document.addEventListener('DOMContentLoaded', () => {
   function Chart_ok() { return typeof Chart !== 'undefined'; }
   fillSelects(); paintMode(); render();
 
+  /* «Сбросить» в пустой таблице */
+  $('tbody').addEventListener('click', e => { if (e.target.closest('[data-reset]')) Store.reset(); });
+
+  /* Плавающая кнопка «Спросить ИИ»: ассистент стоит в самом низу страницы, кнопка ведёт к нему
+     и прячется, пока ассистент уже на экране. */
+  function scrollToAssistant() {
+    document.querySelector('.assistant').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+  }
+  const fab = $('askFab');
+  fab.addEventListener('click', () => {
+    selectTab('ask'); scrollToAssistant();
+    setTimeout(() => { const i = $('paneAsk').querySelector('input'); if (i) i.focus({ preventScroll: true }); }, reduced ? 0 : 450);
+  });
+  if ('IntersectionObserver' in window)
+    new IntersectionObserver(es => { fab.hidden = es[0].isIntersecting; }, { threshold: 0.25 }).observe(document.querySelector('.assistant'));
+
   /* Вопрос ИИ из «Сценариев»: ?ask=N открывает вкладку «Вопросы» и сразу задаёт вопрос сценария N.
      Ключ LLM живёт только в памяти страницы, поэтому при загрузке отвечают правила JS;
      когда пользователь вставит ключ (поле теряет фокус), тот же вопрос задаётся ещё раз — уже LLM. */
@@ -498,7 +514,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let scenarioQ = T('sc.' + askN + '.q');
     selectTab('ask');
     bot.ask(scenarioQ);
-    document.querySelector('.assistant').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    scrollToAssistant();
     $('apiKey').addEventListener('change', () => {
       if (scenarioQ && AIAgent.hasKey()) { bot.ask(scenarioQ); scenarioQ = ''; }
     });

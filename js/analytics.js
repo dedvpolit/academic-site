@@ -134,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const acc = css('--accent'), mute = css('--muted-bar');
     const pieLabels = pie.total ? Data.STATUS_KEYS.map(k => T('st.' + k)) : [T('ch.pieEmpty')];
     const pieValues = pie.total ? Data.STATUS_KEYS.map(k => pie.d[k]) : [1];
-    const pieColors = pie.total ? Data.STATUS_KEYS.map(k => statusColor(k)) : [EMPTY_COLOR];
+    const pieColors = pie.total ? Data.STATUS_KEYS.map(k => statusColor(k)) : [css('--empty-slice')];
     const letters = Object.keys(dist);
 
     const cfg = {
@@ -474,6 +474,14 @@ document.addEventListener('DOMContentLoaded', () => {
     reader.readAsText(file, 'UTF-8');
   });
 
+  /* Смена темы: цвета графиков читаются из CSS-переменных при создании, поэтому пересоздаём их */
+  window.addEventListener('theme:changed', () => {
+    if (typeof Chart === 'undefined') return;
+    Chart.defaults.color = css('--ink-2'); Chart.defaults.borderColor = css('--rule');
+    Object.values(charts).forEach(c => c.destroy()); charts = {};
+    renderCharts();
+  });
+
   /* ---------- Смена языка ---------- */
   I18n.onChange(() => {
     fillSelects(); render(); paintMode();
@@ -486,7 +494,7 @@ document.addEventListener('DOMContentLoaded', () => {
   Object.keys(valid).forEach(k => { if (valid[k].includes(q.get(k))) preset[k] = q.get(k); });
   if (q.get('q')) preset.q = q.get('q');
   Object.assign(state, preset);
-  if (Chart_ok()) { Chart.defaults.font.family = "Onest, system-ui, sans-serif"; Chart.defaults.color = css('--ink-2'); if (reduced) Chart.defaults.animation = false; }
+  if (Chart_ok()) { Chart.defaults.font.family = "Onest, system-ui, sans-serif"; Chart.defaults.color = css('--ink-2'); Chart.defaults.borderColor = css('--rule'); if (reduced) Chart.defaults.animation = false; }
   function Chart_ok() { return typeof Chart !== 'undefined'; }
   if (AIAgent.hasKey()) $('apiKey').value = AIAgent.getKey();   // ключ, введённый на другой странице этой вкладки
   fillSelects(); paintMode(); render();

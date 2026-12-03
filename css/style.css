@@ -202,3 +202,8 @@ table.plain thead th { border-bottom: 2px solid var(--ink); } table.narrow { max
 @media (max-width: 480px) { .bar { gap: .4rem; } .demo-badge { font-size: .68rem; padding-inline: .4rem; } .lang button { padding-inline: .4rem; } .chart-box { height: 240px; } .pop { right: -3rem; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 #agentMode, .chat-mode { display: none; }
+
+/* Сценарии: вопрос для ИИ и две кнопки */
+.sbody .scq { color: var(--ink); font-size: .9rem; border-left: 3px solid var(--rule); padding-left: .6rem; }
+.sact { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: auto; }
+.sbody .sact .btn { margin-top: 0; }

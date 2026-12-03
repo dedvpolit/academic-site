@@ -160,6 +160,29 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* ---------- 5а. ТЁМНАЯ / СВЕТЛАЯ ТЕМА: кнопка в шапке; выбор хранится в localStorage ("theme") ---------- */
+  const root = document.documentElement;
+  const themeBtn = document.createElement('button');
+  themeBtn.type = 'button'; themeBtn.className = 'icon-btn theme-btn';
+  themeBtn.innerHTML =
+    '<svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' +
+    '<svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  const isDark = () => root.getAttribute('data-theme') === 'dark';
+  const paintTheme = () => {
+    const label = T(isDark() ? 'theme.toLight' : 'theme.toDark');
+    themeBtn.setAttribute('aria-label', label); themeBtn.title = label;
+  };
+  themeBtn.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) { /* хранилище недоступно — не страшно */ }
+    paintTheme();
+    window.dispatchEvent(new Event('theme:changed'));      // analytics.js перерисовывает графики
+  });
+  bar.insertBefore(themeBtn, bar.querySelector('.music') || bar.querySelector('.burger'));
+  paintTheme();
+  I18n.onChange(paintTheme);
+
   /* ---------- 6. ПЛЕЙСХОЛДЕРЫ ИЗОБРАЖЕНИЙ И ВИДЕО ---------- */
   function placeholder(img) {
     const d = document.createElement('div');

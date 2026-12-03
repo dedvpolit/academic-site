@@ -86,7 +86,8 @@ ru: {
   'cb.welcome': 'Здравствуйте! Спросите про зону риска, предметы, группы или лучших студентов. Отвечаю по данным текущей выборки.',
 
   // Сценарии
-  'sc.h1': 'Сценарии', 'sc.lead': 'Типовые ситуации куратора и преподавателя. Выберите сценарий: таблица откроется с подходящим фильтром.',
+  'sc.h1': 'Сценарии', 'sc.lead': 'Типовые ситуации куратора и преподавателя. Выберите сценарий: откроется таблица с подходящим фильтром, а кнопка «Спросить ИИ» сразу задаст ИИ вопрос сценария.',
+  'as.fab': 'Спросить ИИ', 'home.spark.cap': 'Средний балл по семестрам', 'home.spark.thr': 'порог риска {v}', 'home.spark.s': 'С{n}',
   'sc.open': 'Открыть в аналитике', 'sc.how': 'Как создано изображение', 'sc.aria': 'Сценарий: {t}',
   'about.r.img.t': 'Leonardo AI',
   'sc.tool': 'Инструмент: Leonardo AI',
@@ -202,7 +203,8 @@ en: {
   'sg.cmp': 'Compare the groups', 'sg.gpa': 'What is GPA?',
   'cb.welcome': 'Hello! Ask about the risk zone, subjects, groups or top students. I answer from the current selection.',
 
-  'sc.h1': 'Scenarios', 'sc.lead': 'Typical situations for a curator or teacher. Pick a scenario and the table opens with a suitable filter.',
+  'sc.h1': 'Scenarios', 'sc.lead': 'Typical situations for a curator or teacher. Pick a scenario: the table opens with a suitable filter, and the “Ask the AI” button immediately puts the scenario question to the AI.',
+  'as.fab': 'Ask the AI', 'home.spark.cap': 'Average score by semester', 'home.spark.thr': 'risk threshold {v}', 'home.spark.s': 'S{n}',
   'sc.open': 'Open in Analytics', 'sc.how': 'How this image was made', 'sc.aria': 'Scenario: {t}',
   'about.r.img.t': 'Leonardo AI',
   'sc.tool': 'Tool: Leonardo AI',
@@ -316,7 +318,8 @@ kk: {
   'sg.cmp': 'Топтарды салыстыр', 'sg.gpa': 'GPA деген не?',
   'cb.welcome': 'Сәлем! Қауіп аймағы, пәндер, топтар немесе үздік студенттер туралы сұраңыз. Ағымдағы таңдау бойынша жауап беремін.',
 
-  'sc.h1': 'Сценарийлер', 'sc.lead': 'Куратор мен оқытушының типтік жағдайлары. Сценарийді таңдаңыз: кесте қолайлы сүзгімен ашылады.',
+  'sc.h1': 'Сценарийлер', 'sc.lead': 'Куратор мен оқытушының типтік жағдайлары. Сценарийді таңдаңыз: кесте қолайлы сүзгімен ашылады, ал «ЖИ-ден сұрау» түймесі сценарий сұрағын ЖИ-ге бірден қояды.',
+  'as.fab': 'ЖИ-ден сұрау', 'home.spark.cap': 'Семестрлер бойынша орташа балл', 'home.spark.thr': 'тәуекел шегі {v}', 'home.spark.s': 'С{n}',
   'sc.open': 'Аналитикада ашу', 'sc.how': 'Сурет қалай жасалды', 'sc.aria': 'Сценарий: {t}',
   'about.r.img.t': 'Leonardo AI',
   'sc.tool': 'Құрал: Leonardo AI',

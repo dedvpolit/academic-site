@@ -95,7 +95,7 @@
         <h2 class="sec-h" data-i18n="an.charts">Графики</h2>
         <p class="note" data-i18n="ch.hint">Нажмите на столбец или сектор, чтобы применить фильтр.</p>
         <p id="chartsMsg" class="msg-err" hidden data-i18n="an.chartsErr">Не удалось загрузить Chart.js.</p>
-        <div class="grid g2">
+        <div id="chartGrid" class="grid g2">
           <div class="card"><h3 data-i18n="ch.dist">Распределение оценок</h3><div class="chart-box"><canvas id="c1" role="img" data-i18n-attr="aria-label:ch.distAria"></canvas></div></div>
           <div class="card"><h3 data-i18n="ch.subj">Средний балл по предметам</h3><div class="chart-box"><canvas id="c2" role="img" data-i18n-attr="aria-label:ch.subjAria"></canvas></div></div>
           <div class="card"><h3 data-i18n="ch.trend">Динамика по семестрам</h3><div class="chart-box"><canvas id="c3" role="img" data-i18n-attr="aria-label:ch.trendAria"></canvas></div></div>
@@ -120,6 +120,8 @@
       </div>
     </section>
 
+    <button type="button" class="fab" id="askFab" data-i18n="as.fab">Спросить ИИ</button>
+
     <!-- Карточка студента (боковая панель) -->
     <div class="scrim" id="scrim" hidden></div>
     <aside class="student" id="student" role="dialog" aria-modal="false" aria-labelledby="stuName" hidden>
@@ -141,8 +143,11 @@
   <script src="js/chatbot.js"></script>
   <script src="js/main.js"></script>
   <!-- Chart.js и SheetJS через CDN (нужен интернет) -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- Сначала локальные копии (assets/vendor); если их нет — CDN. См. tools/get-vendor.sh -->
+  <script src="assets/vendor/chart.umd.min.js"></script>
+  <script>window.Chart || document.write('<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"><\/script>')</script>
+  <script src="assets/vendor/xlsx.full.min.js"></script>
+  <script>window.XLSX || document.write('<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"><\/script>')</script>
   <script src="js/analytics.js"></script>
 </body>
 </html>

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem("theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <title>Главная — Успеваемость.ai</title>
   <meta name="description" content="Стол куратора: кто в зоне риска, почему и что делать">
   <!-- Шрифты Google Fonts: Literata (заголовки) и Onest (текст). Оба содержат кириллицу и казахские буквы ә ғ қ ң ө ұ ү һ і -->
@@ -38,30 +39,24 @@
         <p class="lead" data-i18n="home.lead">Стол куратора: общая картина, проблемные места, карточка студента и рекомендация, что делать дальше.</p>
         <p><a class="btn" href="analytics.html" data-i18n="home.cta">Разобраться</a></p>
         </div>
-        <figure class="hero-spark" id="heroSpark"></figure>
+        <figure class="hero-video">
+          <div class="video-box">
+            <video controls preload="metadata" poster="assets/images/video-poster.jpg" playsinline data-i18n-attr="aria-label:gal.video.label" aria-label="Видео с AI-аватаром: как читать панель">
+              <source src="assets/video/avatar-ru.mp4" type="video/mp4">
+              <span data-i18n="gal.video.nosupport">Браузер не поддерживает видео.</span>
+            </video>
+            <div class="avatar-anim" role="img" data-i18n-attr="aria-label:gal.video.stub" aria-label="Заглушка вместо видео">
+              <div><div class="orb"></div></div>
+              <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              <p data-i18n="gal.video.missing">Видео появится здесь.</p>
+            </div>
+          </div>
+          <figcaption data-i18n="home.video.h">Как читать панель</figcaption>
+        </figure>
         <dl class="figures" id="figures"></dl>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="h-vid">
-      <div class="wrap video-sec">
-        <div>
-          <h2 id="h-vid" data-i18n="home.video.h">Как читать панель</h2>
-          <p class="lead" data-i18n="home.video.p">Короткое видео с AI-аватаром.</p>
-        </div>
-        <div class="video-box">
-          <video controls preload="metadata" poster="assets/images/video-poster.jpg" playsinline data-i18n-attr="aria-label:gal.video.label" aria-label="Видео с AI-аватаром: как читать панель">
-            <source src="assets/video/avatar-ru.mp4" type="video/mp4">
-            <span data-i18n="gal.video.nosupport">Браузер не поддерживает видео.</span>
-          </video>
-          <div class="avatar-anim" role="img" data-i18n-attr="aria-label:gal.video.stub" aria-label="Заглушка вместо видео">
-            <div><div class="orb"></div></div>
-            <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-            <p data-i18n="gal.video.missing">Видео появится здесь.</p>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
   <footer class="site-footer" data-i18n="footer">Байжанова Дана, Арстамбек Даниял | Информационно-коммуникационные технологии (ИКТ) | Нархоз | Группа 202610:ICT1214-RUS-1 | © 2026</footer>
   <!-- Порядок важен: i18n → strings → data → store → agent → chatbot → main -->

@@ -6,6 +6,7 @@
    ===================================================================== */
 I18n.extend({
 ru: {
+  'theme.toDark': 'Включить тёмную тему', 'theme.toLight': 'Включить светлую тему',
   'nav.home': 'Главная', 'nav.analytics': 'Аналитика', 'nav.gallery': 'Сценарии', 'nav.about': 'Методика', 'nav.contact': 'Контакты',
   'title.index': 'Главная — Успеваемость.ai', 'title.about': 'Методика — Успеваемость.ai', 'title.analytics': 'Аналитика — Успеваемость.ai',
   'title.gallery': 'Сценарии — Успеваемость.ai', 'title.contact': 'Контакты — Успеваемость.ai',
@@ -129,6 +130,7 @@ ru: {
 },
 
 en: {
+  'theme.toDark': 'Switch to dark theme', 'theme.toLight': 'Switch to light theme',
   'nav.home': 'Home', 'nav.analytics': 'Analytics', 'nav.gallery': 'Scenarios', 'nav.about': 'Methodology', 'nav.contact': 'Contact',
   'title.index': 'Home — Успеваемость.ai', 'title.about': 'Methodology — Успеваемость.ai', 'title.analytics': 'Analytics — Успеваемость.ai',
   'title.gallery': 'Scenarios — Успеваемость.ai', 'title.contact': 'Contact — Успеваемость.ai',
@@ -244,6 +246,7 @@ en: {
 },
 
 kk: {
+  'theme.toDark': 'Қараңғы тақырыпты қосу', 'theme.toLight': 'Жарық тақырыпты қосу',
   'nav.home': 'Басты бет', 'nav.analytics': 'Аналитика', 'nav.gallery': 'Сценарийлер', 'nav.about': 'Әдістеме', 'nav.contact': 'Байланыс',
   'title.index': 'Басты бет — Успеваемость.ai', 'title.about': 'Әдістеме — Успеваемость.ai', 'title.analytics': 'Аналитика — Успеваемость.ai',
   'title.gallery': 'Сценарийлер — Успеваемость.ai', 'title.contact': 'Байланыс — Успеваемость.ai',

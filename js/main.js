@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
      стартует только по кнопке. Позиция, громкость, mute и «играла ли» хранятся в sessionStorage —
      при переходе на другую страницу трек продолжается с того же места. */
   const audio = document.createElement('audio');
-  audio.src = 'assets/audio/background.mp3'; audio.loop = true; audio.preload = 'auto';
+  audio.src = 'assets/audio/background.mp3'; audio.loop = true; audio.preload = 'none';   // 4 МБ качаются только при запуске музыки
   document.body.appendChild(audio);
 
   const wrapM = document.createElement('div');
@@ -180,6 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.dispatchEvent(new Event('theme:changed'));      // analytics.js перерисовывает графики
   });
   bar.insertBefore(themeBtn, bar.querySelector('.music') || bar.querySelector('.burger'));
+  window.addEventListener('theme:changed', paintTheme);   // тема сменилась не кнопкой (возврат из кэша «Назад»)
   paintTheme();
   I18n.onChange(paintTheme);
 
@@ -244,6 +245,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!v.currentSrc.endsWith(src)) { v.querySelector('source').src = src; v.closest('.video-box').classList.remove('fallback'); v.load(); }
   }
   paintVideo();
+  // Видео внизу главной: preload="none" в разметке, метаданные — только когда блок подъезжает к экрану (экономия ~2 МБ на входе)
+  (function lazyVideo() {
+    const v = document.querySelector('.video-box video'); if (!v) return;
+    const wake = () => { if (v.preload === 'none') { v.preload = 'metadata'; if (v.readyState === 0) v.load(); } };
+    if (!('IntersectionObserver' in window)) return wake();
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); wake(); } }, { rootMargin: '600px 0px' });
+    io.observe(v);
+  })();
 
   /* ---------- 8. СМЕНА ЯЗЫКА: перерисовываем то, что собрано скриптом ---------- */
   I18n.onChange(() => {

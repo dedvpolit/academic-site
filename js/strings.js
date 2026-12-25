@@ -361,3 +361,75 @@ kk: {
   'con.note': 'Форма өрістерді тексереді, бірақ хабарлама ешқайда жіберілмейді. Автор туралы мәліметтер беттің төменгі жағында.'
 }
 });
+
+/* ---- Stage 2: 3D-мир (js/world.js) ---- */
+I18n.extend({
+ru: {
+  'world.canvas': 'Интерактивная вселенная: звезда — все студенты, планеты — предметы',
+  'world.scroll': 'Листайте вниз',
+  'world.subjects': 'Предметы',
+  'world.subjects.note': 'Размер планеты — средний балл, тёплое свечение — доля студентов в зоне риска. Выберите предмет, чтобы открыть аналитику.',
+  'world.subjects.item': '{s}: средний балл {avg}, в зоне риска {risk} %'
+},
+en: {
+  'world.canvas': 'Interactive universe: the star is all students, the planets are subjects',
+  'world.scroll': 'Scroll down',
+  'world.subjects': 'Subjects',
+  'world.subjects.note': 'Planet size is the average score; a warm glow is the share of students at risk. Pick a subject to open its analytics.',
+  'world.subjects.item': '{s}: average score {avg}, {risk} % at risk'
+},
+kk: {
+  'world.canvas': 'Интерактивті ғалам: жұлдыз — барлық студенттер, планеталар — пәндер',
+  'world.scroll': 'Төмен жылжытыңыз',
+  'world.subjects': 'Пәндер',
+  'world.subjects.note': 'Планета көлемі — орташа балл, жылы жарқыл — қауіп аймағындағы студенттер үлесі. Талдауды ашу үшін пәнді таңдаңыз.',
+  'world.subjects.item': '{s}: орташа балл {avg}, қауіп аймағында {risk} %'
+}
+});
+
+/* ---- Stage 3: мини-планета у фильтров (js/miniplanet.js) ---- */
+I18n.extend({
+ru: { 'mini.label': 'Выбранный предмет', 'mini.avg': 'Средний балл', 'mini.risk': 'В зоне риска' },
+en: { 'mini.label': 'Selected subject', 'mini.avg': 'Average score', 'mini.risk': 'At risk' },
+kk: { 'mini.label': 'Таңдалған пән', 'mini.avg': 'Орташа балл', 'mini.risk': 'Қауіп аймағында' }
+});
+
+/* ---- Stage 4: созвездие сценариев (js/constellation.js) ---- */
+I18n.extend({
+ru: { 'gal.const.hint': 'Каждая звезда — сценарий. Нажмите на звезду, чтобы открыть карточку сценария. Тёплые звёзды — про зону риска.', 'gal.const.label': 'Созвездие сценариев', 'gal.back': 'Назад' },
+en: { 'gal.const.hint': 'Each star is a scenario. Click a star to open its scenario card. Warm stars are about the risk zone.', 'gal.const.label': 'Scenario constellation', 'gal.back': 'Back' },
+kk: { 'gal.const.hint': 'Әр жұлдыз — бір сценарий. Сценарий карточкасын ашу үшін жұлдызды басыңыз. Жылы жұлдыздар қауіп аймағы туралы.', 'gal.const.label': 'Сценарийлер шоқжұлдызы', 'gal.back': 'Артқа' }
+});
+
+/* ---- Карточка случайного предмета по клику на планету (js/planetcard.js) ---- */
+I18n.extend({
+ru: { 'pc.avg': 'Средний балл', 'pc.students': 'Студентов', 'pc.risk': 'В зоне риска', 'pc.best': 'Лучшая группа',
+      'pc.open': 'Открыть в аналитике', 'pc.again': 'Ещё случайный' },
+en: { 'pc.avg': 'Average score', 'pc.students': 'Students', 'pc.risk': 'At risk', 'pc.best': 'Best group',
+      'pc.open': 'Open in Analytics', 'pc.again': 'Another one' },
+kk: { 'pc.avg': 'Орташа балл', 'pc.students': 'Студенттер', 'pc.risk': 'Қауіп аймағында', 'pc.best': 'Үздік топ',
+      'pc.open': 'Талдауда ашу', 'pc.again': 'Тағы біреуі' }
+});
+
+/* ---- «Ассистент»: график рядом с анализом (js/analytics.js, c5) ---- */
+I18n.extend({
+ru: { 'as.chart.h': 'Зона риска по предметам', 'as.chart.aria': 'Горизонтальная столбчатая диаграмма: доля студентов в зоне риска по каждому предмету',
+      'as.chart.note': 'Доля студентов текущей выборки с баллом ниже порога. Нажмите на столбец, чтобы выбрать предмет.',
+      'as.chart.series': 'В зоне риска, %', 'as.chart.tip': '{p} % — {n} из {t} студентов' },
+en: { 'as.chart.h': 'Risk zone by subject', 'as.chart.aria': 'Horizontal bar chart: share of students at risk in each subject',
+      'as.chart.note': 'Share of students in the current selection scoring below the threshold. Click a bar to select the subject.',
+      'as.chart.series': 'At risk, %', 'as.chart.tip': '{p} % — {n} of {t} students' },
+kk: { 'as.chart.h': 'Пәндер бойынша қауіп аймағы', 'as.chart.aria': 'Көлденең бағанды диаграмма: әр пән бойынша қауіп аймағындағы студенттер үлесі',
+      'as.chart.note': 'Ағымдағы іріктемеде балы шектен төмен студенттер үлесі. Пәнді таңдау үшін бағанды басыңыз.',
+      'as.chart.series': 'Қауіп аймағында, %', 'as.chart.tip': '{p} % — {t} студенттің {n}' }
+});
+
+/* ---- Пасхалка главной: нажатие на солнце (js/newyear.js) ---- */
+I18n.extend({
+ru: { 'ny.title': 'С Новым {y} годом!', 'ny.wish': 'Пусть все планеты выстраиваются в вашу пользу, а звёзды сходятся именно там, где нужно.',
+      'ny.again': 'Ещё раз', 'ny.close': 'Закрыть' },
+en: { 'ny.title': 'Happy New Year {y}!', 'ny.wish': 'May all your planets align and every star land exactly where it should.',
+      'ny.again': 'Once more', 'ny.close': 'Close' },
+kk: { 'ny.title': 'Жаңа {y} жылыңызбен!', 'ny.wish': 'Барлық планеталар сіздің пайдаңызға тізілсін, ал жұлдыздар дәл керек жерде тоғыссын.',
+      'ny.again': 'Тағы бір рет', 'ny.close': 'Жабу' }
+});
